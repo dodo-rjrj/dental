@@ -1,0 +1,214 @@
+/* Base Layout */
+.auth-page {
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.auth-container {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 14px 28px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+    width: 900px;
+    height: 600px;
+}
+.auth-image {
+    width: 180px;          /* 👈 logo size */
+    height: auto;
+    margin-bottom: 20px; /* space before inputs */
+    object-fit: contain;
+}
+
+/* Forms Container - This stays fixed to the left 50% */
+.form-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    transition: all 0.6s ease-in-out;
+    z-index: 5;
+}
+
+/* When Register is active, the whole form block moves to the right 50% */
+.active-register .form-container {
+    transform: translateX(100%);
+}
+
+.form-content {
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: all 0.6s ease-in-out;
+}
+
+/* Logic: Stack forms on top of each other */
+.login-form {
+    z-index: 2;
+    opacity: 1;
+}
+
+.register-form {
+    z-index: 1;
+    opacity: 0;
+}
+
+/* If Register is active, swap opacity */
+.active-register .login-form {
+    opacity: 0;
+    z-index: 1;
+}
+
+.active-register .register-form {
+    opacity: 1;
+    z-index: 5;
+}
+
+/* Inputs & Buttons */
+.form-title { font-size: 2rem; margin-bottom: 15px; color: #333; }
+.input-group { position: relative; width: 100%; margin: 8px 0; }
+.input-group input {
+    background-color: #eee;
+    border: none;
+    padding: 12px 15px;
+    width: 100%;
+    border-radius: 8px;
+    outline: none;
+}
+.submit-btn {
+    border-radius: 20px;
+    background-color: #14b8a6;
+    color: #fff;
+    padding: 12px 45px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    margin-top: 15px;
+}
+
+/* Overlay Logic */
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.6s ease-in-out;
+    z-index: 100;
+}
+
+.active-register .overlay-container {
+    transform: translateX(-100%);
+}
+
+.overlay {
+    background: linear-gradient(to right, #218d8be2, #19a48ab9);
+    color: #FFFFFF;
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+.active-register .overlay {
+    transform: translateX(50%);
+}
+
+.overlay-panel {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    top: 0;
+    height: 100%;
+    width: 50%;
+}
+
+.overlay-left { transform: translateX(-20%); transition: transform 0.6s; }
+.active-register .overlay-left { transform: translateX(0); }
+
+.overlay-right { right: 0; transform: translateX(0); transition: transform 0.6s; }
+.active-register .overlay-right { transform: translateX(20%); }
+
+.ghost-btn {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    border-radius: 20px;
+    padding: 10px 40px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+.auth-logo {
+  width: 200px;
+  margin-bottom: 10px;
+  object-fit: contain;
+}
+.auth-error {
+  color: #dc2626;          /* red-600 */
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.input-group {
+  position: relative;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px 12px 42px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #f3f4f6;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+/* ICON */
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  width: 18px;
+}
+
+/* HOVER */
+.input-group input:hover {
+  border-color: #9ca3af;
+}
+
+/* FOCUS */
+.input-group input:focus {
+  background: #fff;
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 2px rgba(20,184,166,0.2);
+}
+
+.input-group input:focus + .input-icon,
+.input-group input:focus ~ .input-icon {
+  color: #14b8a6;
+}

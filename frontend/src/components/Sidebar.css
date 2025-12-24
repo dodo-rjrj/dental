@@ -1,0 +1,79 @@
+.sidebar {
+  width: 240px;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  padding: 24px 0;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 16px;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: #0d9488;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.logo-title {
+  font-size: 18px; /* ⬆ bigger */
+  font-weight: 600;
+  color: #0d9488;
+}
+
+.logo-subtitle {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* ===== NAV ===== */
+.nav {
+  padding: 8px 12px;
+}
+
+/* IMPORTANT: remove underline */
+.nav-item {
+  text-decoration: none;        /* ❌ remove underline */
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  font-size: 15px;              /* ⬆ bigger text */
+  font-weight: 500;
+  color: #475569;
+  cursor: pointer;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  transition: all 0.2s ease;
+}
+
+/* Hover */
+.nav-item:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+/* Active (current route) */
+.nav-item.active {
+  background: #0d9488;
+  color: white;
+}
+
+/* Icon size polish */
+.nav-item svg {
+  flex-shrink: 0;
+}
